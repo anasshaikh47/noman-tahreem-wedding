@@ -582,9 +582,32 @@
       font-size: 1.18rem;
       font-style: italic;
       line-height: 1.65;
-      color: var(--champagne);
+      color: var(--gold-bright);
       max-width: 340px;
-      margin: 0 auto 18px;
+      margin: 0 auto 14px;
+    }
+
+    .guest-name-box {
+      max-width: 300px;
+      margin: 14px auto;
+      padding: 14px 24px;
+      border: 1px solid rgba(212, 175, 55, 0.75);
+      outline: 1px solid rgba(212, 175, 55, 0.25);
+      outline-offset: 4px;
+      border-radius: 4px;
+      background: rgba(255, 255, 255, 0.03);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+    }
+
+    .guest-name-text {
+      font-family: var(--font-display);
+      font-size: 18px;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #F3E5AB;
+      line-height: 1.4;
+      word-break: break-word;
     }
 
     .blessings-couple-script {
@@ -1022,6 +1045,124 @@
         animation: none !important;
       }
     }
+
+    /* ============================================================
+       HIDDEN HOST GUEST LINK CREATOR (?create=1)
+       ============================================================ */
+    .host-creator-panel {
+      display: none;
+      position: fixed;
+      left: 50%;
+      bottom: 20px;
+      transform: translateX(-50%);
+      z-index: 10001;
+      width: calc(100vw - 28px);
+      max-width: 420px;
+      padding: 20px 18px 18px;
+      border-radius: 14px;
+      background: linear-gradient(165deg, rgba(43, 14, 46, 0.97) 0%, rgba(22, 7, 24, 0.98) 100%);
+      border: 1px solid rgba(229, 193, 88, 0.65);
+      box-shadow: 0 18px 46px rgba(0, 0, 0, 0.88), 0 0 28px rgba(212, 175, 55, 0.18);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      text-align: center;
+    }
+
+    .host-creator-panel.is-active {
+      display: block;
+    }
+
+    .host-creator-title {
+      font-family: var(--font-display);
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--gold-bright);
+      margin-bottom: 12px;
+    }
+
+    .host-creator-input {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 8px;
+      border: 1px solid rgba(212, 175, 55, 0.55);
+      background: rgba(15, 5, 17, 0.85);
+      color: #F3E5AB;
+      font-family: var(--font-body);
+      font-size: 0.9rem;
+      outline: none;
+      margin-bottom: 12px;
+    }
+
+    .host-creator-input::placeholder {
+      color: rgba(243, 229, 171, 0.45);
+    }
+
+    .host-creator-input:focus {
+      border-color: var(--gold-bright);
+      box-shadow: 0 0 0 2px rgba(229, 193, 88, 0.2);
+    }
+
+    .host-creator-preview-box {
+      margin: 6px auto 10px;
+      padding: 10px 16px;
+    }
+
+    .host-creator-preview-box .guest-name-text {
+      font-size: 15px;
+    }
+
+    .host-creator-url {
+      font-family: var(--font-body);
+      font-size: 0.68rem;
+      color: rgba(243, 229, 171, 0.72);
+      word-break: break-all;
+      background: rgba(12, 4, 14, 0.65);
+      border: 1px solid rgba(212, 175, 55, 0.22);
+      border-radius: 6px;
+      padding: 7px 10px;
+      margin-bottom: 12px;
+    }
+
+    .host-creator-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .host-creator-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 11px 12px;
+      border-radius: 999px;
+      font-family: var(--font-display);
+      font-size: 0.66rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      text-decoration: none;
+      cursor: pointer;
+      transition: transform 0.2s ease, filter 0.2s ease;
+    }
+
+    .host-creator-btn:hover {
+      transform: translateY(-1px);
+      filter: brightness(1.06);
+    }
+
+    .host-creator-copy {
+      background: rgba(20, 8, 22, 0.9);
+      border: 1px solid var(--gold-bright);
+      color: var(--gold-bright);
+    }
+
+    .host-creator-wa {
+      background: linear-gradient(135deg, #E5C158 0%, #D4AF37 52%, #B8860B 100%);
+      border: none;
+      color: #1A081D;
+    }
   </style>
 </head>
 <body class="doors-locked">
@@ -1174,8 +1315,14 @@
         <p class="host-line-one reveal reveal-delay-1">SHAIKH MAHEMOOD</p>
         <h2 class="host-main-name gold-gradient-text reveal reveal-delay-1">SHAIKH MAHEMOOD</h2>
 
-        <p class="blessings-copy reveal reveal-delay-2">
-          request the pleasure of your company, with family, at the wedding of their son
+        <p class="blessings-copy reveal reveal-delay-2">warmly welcomes</p>
+
+        <div class="guest-name-box reveal reveal-delay-2">
+          <p id="guestNameDisplay" class="guest-name-text">YOU &amp; YOUR FAMILY</p>
+        </div>
+
+        <p class="blessings-copy reveal reveal-delay-3">
+          to the wedding ceremony of their son
         </p>
 
         <p class="blessings-couple-script gold-gradient-text reveal reveal-delay-3">
@@ -1307,6 +1454,34 @@
       </footer>
     </main>
   </div>
+
+  <!-- ============================================================
+       HIDDEN HOST GUEST LINK CREATOR (?create=1)
+       ============================================================ -->
+  <aside id="hostCreatorPanel" class="host-creator-panel" aria-label="Host Guest Link Creator">
+    <p class="host-creator-title">Guest Invite Link Creator</p>
+    <input
+      type="text"
+      id="hostGuestInput"
+      class="host-creator-input"
+      placeholder="Enter Guest Name (e.g. Dr. Noman)"
+      autocomplete="off"
+    />
+    <div class="guest-name-box host-creator-preview-box">
+      <p id="hostGuestPreview" class="guest-name-text">YOU &amp; YOUR FAMILY</p>
+    </div>
+    <p id="hostGeneratedUrl" class="host-creator-url"></p>
+    <div class="host-creator-actions">
+      <button type="button" id="copyInviteLinkBtn" class="host-creator-btn host-creator-copy">Copy Invite Link</button>
+      <a
+        id="sendGuestWaBtn"
+        class="host-creator-btn host-creator-wa"
+        href="https://api.whatsapp.com/send?text="
+        target="_blank"
+        rel="noopener noreferrer"
+      >Send on WhatsApp</a>
+    </div>
+  </aside>
 
   <script>
     (function () {
@@ -1550,7 +1725,90 @@
       window.setInterval(updateCountdown, 1000);
 
       /* ==========================================================
-         4. WHATSAPP REPLY LINK WITH LIVE PAGE URL
+         4. PERSONALIZED GUEST BOX & HOST LINK CREATOR (?guest / ?create=1)
+         ========================================================== */
+      const urlParams = new URLSearchParams(window.location.search);
+      const rawGuest = urlParams.get('guest');
+      const cleanGuest = rawGuest ? rawGuest.trim() : '';
+      const guestNameDisplay = document.getElementById('guestNameDisplay');
+
+      if (cleanGuest) {
+        if (guestNameDisplay) {
+          guestNameDisplay.textContent = cleanGuest.toUpperCase();
+        }
+        document.title = 'Invitation for ' + cleanGuest + ' | Noman & Tahereem';
+      } else if (guestNameDisplay) {
+        guestNameDisplay.textContent = 'YOU & YOUR FAMILY';
+      }
+
+      const hostCreatorPanel = document.getElementById('hostCreatorPanel');
+      if (hostCreatorPanel && urlParams.get('create') === '1') {
+        hostCreatorPanel.classList.add('is-active');
+
+        const hostGuestInput = document.getElementById('hostGuestInput');
+        const hostGuestPreview = document.getElementById('hostGuestPreview');
+        const hostGeneratedUrl = document.getElementById('hostGeneratedUrl');
+        const copyInviteLinkBtn = document.getElementById('copyInviteLinkBtn');
+        const sendGuestWaBtn = document.getElementById('sendGuestWaBtn');
+
+        function buildGuestState() {
+          const nameVal = hostGuestInput.value.trim();
+          const baseUrl = window.location.origin + window.location.pathname;
+          const inviteUrl = nameVal
+            ? baseUrl + '?guest=' + encodeURIComponent(nameVal)
+            : baseUrl;
+
+          hostGuestPreview.textContent = nameVal ? nameVal.toUpperCase() : 'YOU & YOUR FAMILY';
+          hostGeneratedUrl.textContent = inviteUrl;
+
+          const waGreeting = nameVal
+            ? 'Assalamu Alaikum ' + nameVal + '! With the blessings of Shaikh Mahemood, you are warmly invited to the wedding ceremony of Noman & Tahereem on 27–28 December 2026. Tap to open your personal invitation: ' + inviteUrl
+            : 'Assalamu Alaikum! With the blessings of Shaikh Mahemood, you are warmly invited to the wedding ceremony of Noman & Tahereem on 27–28 December 2026. Tap to open your invitation: ' + inviteUrl;
+
+          sendGuestWaBtn.href = 'https://api.whatsapp.com/send?text=' + encodeURIComponent(waGreeting);
+          return inviteUrl;
+        }
+
+        buildGuestState();
+        hostGuestInput.addEventListener('input', buildGuestState);
+
+        copyInviteLinkBtn.addEventListener('click', function () {
+          const linkToCopy = buildGuestState();
+          function showCopied() {
+            copyInviteLinkBtn.textContent = 'Copied!';
+            window.setTimeout(function () {
+              copyInviteLinkBtn.textContent = 'Copy Invite Link';
+            }, 1800);
+          }
+
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(linkToCopy).then(showCopied).catch(function () {
+              const ta = document.createElement('textarea');
+              ta.value = linkToCopy;
+              ta.style.position = 'fixed';
+              ta.style.opacity = '0';
+              document.body.appendChild(ta);
+              ta.select();
+              document.execCommand('copy');
+              document.body.removeChild(ta);
+              showCopied();
+            });
+          } else {
+            const ta = document.createElement('textarea');
+            ta.value = linkToCopy;
+            ta.style.position = 'fixed';
+            ta.style.opacity = '0';
+            document.body.appendChild(ta);
+            ta.select();
+            document.execCommand('copy');
+            document.body.removeChild(ta);
+            showCopied();
+          }
+        });
+      }
+
+      /* ==========================================================
+         5. WHATSAPP REPLY LINK WITH LIVE PAGE URL
          ========================================================== */
       const replyBtn = document.getElementById('replyWhatsappBtn');
       if (replyBtn) {
@@ -1561,7 +1819,7 @@
       }
 
       /* ==========================================================
-         5. SCROLL-REVEAL ANIMATIONS (IntersectionObserver)
+         6. SCROLL-REVEAL ANIMATIONS (IntersectionObserver)
          ========================================================== */
       const revealNodes = document.querySelectorAll('.reveal');
 
